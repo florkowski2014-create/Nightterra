@@ -1,0 +1,15 @@
+name: NightTerra
+version: '${version}'
+main: pl.nightterra.NightTerra
+api-version: '1.21'
+description: Realistic terrain, floating islands and 20 structures with loot
+commands:
+  nightterra:
+    description: NightTerra commands
+    usage: /nightterra <locate|locatebiome|list>
+    aliases: [nt]
+permissions:
+  nightterra.use:
+    default: true
+  nightterra.teleport:
+    default: op
