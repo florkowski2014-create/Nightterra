@@ -1,4 +1,4 @@
-name: Build NightTerra
+name: NightTerra
 
 on:
   workflow_dispatch:
