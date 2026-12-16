@@ -1,25 +1,23 @@
-name: NightTerra - Gradle Build
+name: Build NightTerra
 
 on:
+  workflow_dispatch:
   push:
     branches: [ "main", "master" ]
-  pull_request:
-    branches: [ "main", "master" ]
-  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   build:
-    name: Build NightTerra
+    name: Build
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up JDK 21
+      - name: Setup Java 21
         uses: actions/setup-java@v4
         with:
           java-version: '21'
@@ -27,15 +25,16 @@ jobs:
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14'
 
-      - name: Grant execute permission
-        run: chmod +x gradlew
+      - name: Build NightTerra
+        run: gradle build
 
-      - name: Build with Gradle
-        run: ./gradlew build
-
-      - name: Upload plugin JAR
+      - name: Upload NightTerra JAR
         uses: actions/upload-artifact@v4
         with:
           name: NightTerra
-          path: build/libs/*.jar
+          path: |
+            **/build/libs/*.jar
+          if-no-files-found: error
