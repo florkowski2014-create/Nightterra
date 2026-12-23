@@ -2,6 +2,7 @@ name: NightTerra
 version: '${version}'
 main: pl.nightterra.NightTerra
 api-version: '1.21'
+load: STARTUP
 description: Realistic terrain, floating islands and 20 structures with loot
 commands:
   nightterra:
